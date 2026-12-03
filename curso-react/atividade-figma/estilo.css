@@ -1,0 +1,79 @@
+*, body, h1, h2, h3, h4, h5, h6{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Archivo", sans-serif;
+}
+
+.container{
+    display: flex;
+    background-color: aqua;
+    height: 100vh;
+    .esq{
+        background-color: blanchedalmond;
+        flex: 1;
+        display:flex;
+        justify-content: center;
+        
+        .img-rapaz{
+            width: 500px;
+        }
+    }
+    .dir{
+        background-color: bisque;
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        
+        .form{
+            background-color:pink;
+            width: 400px;
+            display: flex;
+            flex-direction:column;
+            height:fit-content;
+            margin-top:auto;
+            margin-bottom:auto;
+            gap: 12px;
+            
+            
+            .lembre-me{
+                display:flex;
+                flex-direction:row;
+                justify-content:space-between;
+                padding-bottom: 24px;
+            }
+
+            button{
+                padding-top:16px;
+                padding-bottom:16px;
+            }
+
+            p{
+                padding-top: 24px;
+                text-align:center;
+            }
+            
+            > label{
+                display:flex;
+                flex-direction: column;
+                font-size: 18px;
+                
+                
+                > * {
+                    display:flex
+                }
+            }
+            
+            > h4{
+                font-size: 20px;
+            }
+            
+            > h2{
+                font-size: 32px;
+            }
+        }
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap');
+
