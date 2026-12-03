@@ -1,0 +1,95 @@
+                        energia_kWh         MAE_C  ... amplitude_C partidas       
+                               mean    std   mean  ...         std     mean    std
+cenario controlador                                ...                            
+A       Fuzzy-3               3.559  0.514  0.399  ...       0.521    3.067  0.254
+        Fuzzy-3 (gauss)       3.586  0.531  0.477  ...       0.459    3.067  0.365
+        Fuzzy-5               3.466  0.549  0.071  ...       0.651    9.467  2.209
+        Fuzzy-5 (gauss)       3.470  0.547  0.084  ...       0.662    7.300  1.489
+        Liga/Desliga          3.500  0.552  0.284  ...       0.419   20.600  2.787
+        PI                    3.479  0.547  0.094  ...       0.632    9.333  2.155
+B       Fuzzy-3               2.896  0.439  0.399  ...       0.521    3.067  0.254
+        Fuzzy-5               2.807  0.463  0.071  ...       0.651    9.467  2.209
+        Liga/Desliga          3.500  0.552  0.284  ...       0.419   20.600  2.787
+        PI                    2.828  0.459  0.094  ...       0.632    9.333  2.155
+
+[10 rows x 12 columns]
+   cenario                       comparacao         metrica  diferenca_media  diferenca_pct  dias_a_menor  dias_a_maior  p_valor
+0        A          Fuzzy-3 vs Liga/Desliga     energia_kWh           0.0587         1.6774             4            26   0.0000
+1        A          Fuzzy-3 vs Liga/Desliga           MAE_C           0.1145        40.2910             0            30   0.0000
+2        A          Fuzzy-3 vs Liga/Desliga          RMSE_C           0.1474        42.8148             0            30   0.0000
+3        A          Fuzzy-3 vs Liga/Desliga     amplitude_C           0.7569        48.8344             0            30   0.0000
+4        A          Fuzzy-3 vs Liga/Desliga  fora_faixa_pct           4.1111       350.7109             0            30   0.0000
+5        A          Fuzzy-3 vs Liga/Desliga        partidas         -17.5333       -85.1133            30             0   0.0000
+6        A          Fuzzy-5 vs Liga/Desliga     energia_kWh          -0.0347        -0.9902            27             3   0.0000
+7        A          Fuzzy-5 vs Liga/Desliga           MAE_C          -0.2135       -75.0861            30             0   0.0000
+8        A          Fuzzy-5 vs Liga/Desliga          RMSE_C          -0.2043       -59.3350            30             0   0.0000
+9        A          Fuzzy-5 vs Liga/Desliga     amplitude_C          -0.6250       -40.3271            30             0   0.0000
+10       A          Fuzzy-5 vs Liga/Desliga  fora_faixa_pct          -0.1333       -11.3744            12             0   0.0022
+11       A          Fuzzy-5 vs Liga/Desliga        partidas         -11.1333       -54.0453            30             0   0.0000
+12       A               PI vs Liga/Desliga     energia_kWh          -0.0208        -0.5943            21             9   0.0010
+13       A               PI vs Liga/Desliga           MAE_C          -0.1906       -67.0329            30             0   0.0000
+14       A               PI vs Liga/Desliga          RMSE_C          -0.1813       -52.6628            30             0   0.0000
+15       A               PI vs Liga/Desliga     amplitude_C          -0.5684       -36.6761            30             0   0.0000
+16       A               PI vs Liga/Desliga  fora_faixa_pct          -0.0278        -2.3697             8             3   0.2216
+17       A               PI vs Liga/Desliga        partidas         -11.2667       -54.6926            30             0   0.0000
+18       A  Fuzzy-3 (gauss) vs Liga/Desliga     energia_kWh           0.0855         2.4438             1            29   0.0000
+19       A  Fuzzy-3 (gauss) vs Liga/Desliga           MAE_C           0.1927        67.7879             0            30   0.0000
+20       A  Fuzzy-3 (gauss) vs Liga/Desliga          RMSE_C           0.2293        66.6015             0            30   0.0000
+21       A  Fuzzy-3 (gauss) vs Liga/Desliga     amplitude_C           0.9473        61.1209             0            30   0.0000
+22       A  Fuzzy-3 (gauss) vs Liga/Desliga  fora_faixa_pct           5.7778       492.8910             0            30   0.0000
+23       A  Fuzzy-3 (gauss) vs Liga/Desliga        partidas         -17.5333       -85.1133            30             0   0.0000
+24       A  Fuzzy-5 (gauss) vs Liga/Desliga     energia_kWh          -0.0307        -0.8780            25             5   0.0000
+25       A  Fuzzy-5 (gauss) vs Liga/Desliga           MAE_C          -0.2008       -70.6167            30             0   0.0000
+26       A  Fuzzy-5 (gauss) vs Liga/Desliga          RMSE_C          -0.1904       -55.3089            30             0   0.0000
+27       A  Fuzzy-5 (gauss) vs Liga/Desliga     amplitude_C          -0.5255       -33.9035            30             0   0.0000
+28       A  Fuzzy-5 (gauss) vs Liga/Desliga  fora_faixa_pct          -0.0944        -8.0569            10             1   0.0058
+29       A  Fuzzy-5 (gauss) vs Liga/Desliga        partidas         -13.3000       -64.5631            30             0   0.0000
+30       A               Fuzzy-5 vs Fuzzy-3     energia_kWh          -0.0934        -2.6236            29             1   0.0000
+31       A               Fuzzy-5 vs Fuzzy-3           MAE_C          -0.3280       -82.2413            30             0   0.0000
+32       A               Fuzzy-5 vs Fuzzy-3          RMSE_C          -0.3517       -71.5261            30             0   0.0000
+33       A               Fuzzy-5 vs Fuzzy-3     amplitude_C          -1.3819       -59.9065            30             0   0.0000
+34       A               Fuzzy-5 vs Fuzzy-3  fora_faixa_pct          -4.2444       -80.3365            30             0   0.0000
+35       A               Fuzzy-5 vs Fuzzy-3        partidas           6.4000       208.6957             0            30   0.0000
+36       A                    Fuzzy-5 vs PI     energia_kWh          -0.0139        -0.3983            26             4   0.0000
+37       A                    Fuzzy-5 vs PI           MAE_C          -0.0229       -24.4280            30             0   0.0000
+38       A                    Fuzzy-5 vs PI          RMSE_C          -0.0230       -14.0950            30             0   0.0000
+39       A                    Fuzzy-5 vs PI     amplitude_C          -0.0566        -5.7656            29             1   0.0000
+40       A                    Fuzzy-5 vs PI  fora_faixa_pct          -0.1056        -9.2233            12             0   0.0022
+41       A                    Fuzzy-5 vs PI        partidas           0.1333         1.4286             7            10   0.3711
+42       B          Fuzzy-3 vs Liga/Desliga     energia_kWh          -0.6043       -17.2647            30             0   0.0000
+43       B          Fuzzy-3 vs Liga/Desliga           MAE_C           0.1145        40.2910             0            30   0.0000
+44       B          Fuzzy-3 vs Liga/Desliga          RMSE_C           0.1474        42.8148             0            30   0.0000
+45       B          Fuzzy-3 vs Liga/Desliga     amplitude_C           0.7569        48.8344             0            30   0.0000
+46       B          Fuzzy-3 vs Liga/Desliga  fora_faixa_pct           4.1111       350.7109             0            30   0.0000
+47       B          Fuzzy-3 vs Liga/Desliga        partidas         -17.5333       -85.1133            30             0   0.0000
+48       B          Fuzzy-5 vs Liga/Desliga     energia_kWh          -0.6932       -19.8046            30             0   0.0000
+49       B          Fuzzy-5 vs Liga/Desliga           MAE_C          -0.2135       -75.0861            30             0   0.0000
+50       B          Fuzzy-5 vs Liga/Desliga          RMSE_C          -0.2043       -59.3350            30             0   0.0000
+51       B          Fuzzy-5 vs Liga/Desliga     amplitude_C          -0.6250       -40.3271            30             0   0.0000
+52       B          Fuzzy-5 vs Liga/Desliga  fora_faixa_pct          -0.1333       -11.3744            12             0   0.0022
+53       B          Fuzzy-5 vs Liga/Desliga        partidas         -11.1333       -54.0453            30             0   0.0000
+54       B               PI vs Liga/Desliga     energia_kWh          -0.6719       -19.1946            30             0   0.0000
+55       B               PI vs Liga/Desliga           MAE_C          -0.1906       -67.0329            30             0   0.0000
+56       B               PI vs Liga/Desliga          RMSE_C          -0.1813       -52.6628            30             0   0.0000
+57       B               PI vs Liga/Desliga     amplitude_C          -0.5684       -36.6761            30             0   0.0000
+58       B               PI vs Liga/Desliga  fora_faixa_pct          -0.0278        -2.3697             8             3   0.2216
+59       B               PI vs Liga/Desliga        partidas         -11.2667       -54.6926            30             0   0.0000
+60       B               Fuzzy-5 vs Fuzzy-3     energia_kWh          -0.0889        -3.0700            30             0   0.0000
+61       B               Fuzzy-5 vs Fuzzy-3           MAE_C          -0.3280       -82.2413            30             0   0.0000
+62       B               Fuzzy-5 vs Fuzzy-3          RMSE_C          -0.3517       -71.5261            30             0   0.0000
+63       B               Fuzzy-5 vs Fuzzy-3     amplitude_C          -1.3819       -59.9065            30             0   0.0000
+64       B               Fuzzy-5 vs Fuzzy-3  fora_faixa_pct          -4.2444       -80.3365            30             0   0.0000
+65       B               Fuzzy-5 vs Fuzzy-3        partidas           6.4000       208.6957             0            30   0.0000
+66       B                    Fuzzy-5 vs PI     energia_kWh          -0.0214        -0.7549            30             0   0.0000
+67       B                    Fuzzy-5 vs PI           MAE_C          -0.0229       -24.4280            30             0   0.0000
+68       B                    Fuzzy-5 vs PI          RMSE_C          -0.0230       -14.0950            30             0   0.0000
+69       B                    Fuzzy-5 vs PI     amplitude_C          -0.0566        -5.7656            29             1   0.0000
+70       B                    Fuzzy-5 vs PI  fora_faixa_pct          -0.1056        -9.2233            12             0   0.0022
+71       B                    Fuzzy-5 vs PI        partidas           0.1333         1.4286             7            10   0.3711
+   coef_B  ganho_COP_20pct_carga  economia_Fuzzy5_pct  economia_PI_pct
+0    0.00                    0.0                 0.99             0.59
+1    0.10                    8.0                 6.85             6.39
+2    0.20                   16.0                12.03            11.52
+3    0.30                   24.0                16.65            16.08
+4    0.38                   30.0                19.80            19.19
+5    0.50                   40.0                24.54            23.87

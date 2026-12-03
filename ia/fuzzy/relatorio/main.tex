@@ -1,0 +1,380 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+% Português: usa o babel se o pacote de idioma estiver instalado (no Overleaf está);
+% caso contrário, apenas traduz os rótulos.
+\IfFileExists{portuges.ldf}{\usepackage[brazil]{babel}}{%
+  \renewcommand{\figurename}{Figura}
+  \renewcommand{\tablename}{Tabela}
+  \renewcommand{\refname}{Referências}}
+
+\graphicspath{{figuras/}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\sloppy
+
+\title{Controle Fuzzy de Ar-Condicionado: Consumo de Energia e\\
+Conforto Térmico em Comparação a um Termostato Liga/Desliga}
+
+\author{Bartolomeu Spegiorin Gusella\inst{1}}
+
+\address{Curso Superior de Tecnologia em Sistemas para Internet\\
+  Universidade Estadual de Goiás (UEG)\\
+  \email{bartolomeu@aluno.ueg.br}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  This work investigates whether a fuzzy controller applied to a variable-speed
+  air conditioner reduces energy consumption and improves thermal comfort when
+  compared with a conventional on/off thermostat, and whether the number of
+  linguistic terms (3 vs.\ 5) affects performance. A thermal model of an office
+  room was simulated for 30 summer days, and six controller configurations were
+  compared under the same disturbances: an on/off thermostat, a classical PI
+  controller, fuzzy controllers with 3 and 5 terms, and Gaussian variants of both
+  fuzzy controllers. The 5-term fuzzy controller reduced the temperature MAE by
+  75\% and compressor starts by 54\%, but saved only 1\% energy under constant
+  efficiency. A saving of about 20\% appeared only under a hypothetical
+  part-load efficiency curve, not measured on real devices. The 5-term fuzzy
+  controller and the PI performed almost identically.
+\end{abstract}
+
+\begin{resumo}
+  Este trabalho investiga se um controlador fuzzy aplicado a um ar-condicionado
+  de potência variável reduz o consumo de energia e melhora o conforto térmico em
+  relação a um termostato liga/desliga, e se o número de termos linguísticos
+  (3 ou 5) altera esse desempenho. Um modelo térmico de uma sala de escritório
+  foi simulado por 30 dias de verão, e seis configurações de controle foram
+  comparadas sob as mesmas perturbações: termostato liga/desliga, PI clássico,
+  fuzzy com 3 e com 5 termos e as variantes gaussianas dos dois controladores
+  fuzzy. O fuzzy de 5 termos reduziu o erro médio absoluto da temperatura em
+  75\% e as partidas do compressor em 54\%, mas, com eficiência constante,
+  economizou apenas 1\% de energia. A economia de cerca de 20\% só apareceu sob
+  uma hipótese de eficiência em carga parcial, não medida em aparelhos reais.
+  O fuzzy de 5 termos e o PI tiveram desempenho praticamente equivalente.
+\end{resumo}
+
+\section{Introdução}
+
+O condicionamento de ar responde por parcela importante do consumo de energia
+de edificações em regiões quentes, como o Centro-Oeste brasileiro. O controle
+mais comum ainda é o termostato liga/desliga, que opera o compressor a 100\% até
+a temperatura cair abaixo de um limite e então desliga, provocando oscilações de
+temperatura e muitas partidas do compressor.
+
+A lógica fuzzy \cite{zadeh1965} descreve o controle com regras linguísticas,
+como ``\textit{se está um pouco quente e esquentando, aumente um pouco a
+potência}'', e é apontada como alternativa para reduzir o consumo em edificações
+\cite{kolokotsa2001,dounis2009}. Essas comparações, porém, costumam misturar o
+efeito do \textbf{algoritmo de controle} com o do \textbf{equipamento}
+(compressor de rotação fixa ou variável). Partindo de uma pergunta cuja resposta
+não conhecíamos \cite{schwartz2008}, este trabalho busca separar os dois efeitos.
+
+\textbf{Pergunta de pesquisa:} um controlador fuzzy aplicado a um ar-condicionado
+de potência variável reduz o consumo de energia e melhora o conforto térmico em
+relação a um termostato liga/desliga? O número de termos linguísticos (3 ou 5)
+altera esse desempenho?
+
+\textbf{Hipótese inicial:} o fuzzy reduziria o consumo em pelo menos 10\% e
+estabilizaria a temperatura, e 5 termos seriam melhores que 3.
+
+\section{Trabalhos Relacionados}
+
+\cite{kolokotsa2001} avaliaram controladores fuzzy PID, PD e PD adaptativo
+para conforto térmico, visual e qualidade do ar, com entradas como o índice PMV,
+o CO$_2$ e a iluminância. Em simulação, o fuzzy PD adaptativo melhorou o consumo
+de energia e a resposta das variáveis controladas.
+\cite{dounis2009} revisaram técnicas de controle predial, das clássicas
+(liga/desliga e PID) às inteligentes, como a fuzzy, destacando que estas lidam
+com objetivos conflitantes sem exigir um modelo matemático preciso do prédio.
+\cite{merabet2021} revisaram sistematicamente técnicas de IA para conforto
+térmico e eficiência energética: a lógica fuzzy está entre as mais usadas, mas
+os resultados dependem muito do cenário e da linha de base escolhida.
+
+Este trabalho se diferencia por avaliar o controle em dois cenários de
+eficiência do equipamento, por incluir um PI clássico como referência e por
+comparar duas granularidades da partição fuzzy.
+
+\section{Metodologia}
+
+\subsection{Cenário experimental}
+
+Foi simulada uma sala de escritório de cerca de 15\,m$^2$ com um modelo térmico
+de primeira ordem (resistência-capacitância):
+\begin{equation}
+C\,\frac{dT}{dt} = UA\,(T_{ext}-T) + Q_{sol} + Q_{int} - Q_{ac},
+\end{equation}
+em que $T$ é a temperatura interna, $C = 1{,}2\times10^{6}$\,J/K,
+$UA = 60$\,W/K, $Q_{sol}$ é o ganho solar (até 600\,W), $Q_{int}$ são os ganhos
+de pessoas e computadores (8h às 18h) e $Q_{ac}$ é a refrigeração do aparelho
+(9.000\,BTU/h $\approx$ 2.640\,W). A equação foi integrada com passo de 1 minuto.
+
+Foram gerados 30 dias de verão típicos de Goiás (média diária de 24,5 a
+28,5\,$^\circ$C, amplitude de 9 a 14\,$^\circ$C, pico às 15h), com ruído
+correlacionado, nebulosidade aleatória e ocupação variável a cada 15 minutos.
+O sensor tem ruído gaussiano de 0,05\,$^\circ$C. O ponto de ajuste é
+24\,$^\circ$C e a faixa de conforto, 23 a 25\,$^\circ$C. \textbf{Todas as
+configurações enfrentam exatamente as mesmas perturbações}, o que permite uma
+comparação pareada.
+
+\subsection{Controladores comparados}
+
+\textbf{Liga/Desliga (linha de base):} histerese de $\pm$0,5\,$^\circ$C e tempo
+mínimo de 3 minutos entre trocas, com compressor de rotação fixa (0\% ou 100\%).
+
+\textbf{Fuzzy-3 e Fuzzy-5:} controladores Mamdani \cite{mamdani1975} do tipo PI
+incremental \cite{lee1990}. As entradas são o erro $e = T - T_{set}$
+($^\circ$C, universo $[-2, 2]$) e a variação da temperatura $\Delta T$
+($^\circ$C/min, universo $[-0{,}15; 0{,}15]$, média dos últimos 5 minutos). A
+saída é a variação da potência $\Delta u$ (\%/min, universo $[-8, 8]$), somada
+à potência atual, o que elimina o erro em regime permanente. O Fuzzy-3 usa
+\{N, Z, P\} e 9 regras; o Fuzzy-5 usa \{NG, NP, Z, PP, PG\} e 25 regras.
+As funções de pertinência são triangulares e uniformemente espaçadas
+(Figura~\ref{fig:mf}), com defuzzificação pelo centroide. As regras seguem a
+tabela diagonal clássica: o índice do consequente é a soma dos índices do erro
+e da variação, saturada nos extremos (ex.: \textit{SE erro é PP E variação é Z
+ENTÃO $\Delta u$ é PP}). Também foram testadas variantes gaussianas dos dois,
+totalizando seis configurações.
+
+\textbf{PI clássico:} $K_p = 35$\,\%/$^\circ$C, $K_i = 1{,}2$\,\%/($^\circ$C$\cdot$min)
+e anti-windup. Serve para verificar se o ganho vem da lógica fuzzy ou apenas da
+modulação contínua da potência.
+
+Nas configurações de potência variável, o compressor não opera abaixo de 20\%
+da capacidade; abaixo disso desliga (histerese de 15\%/25\%).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.72\textwidth]{pertinencia.png}
+\caption{Funções de pertinência dos controladores Fuzzy-3 (acima) e Fuzzy-5 (abaixo).}
+\label{fig:mf}
+\end{figure}
+
+\subsection{Cenários de eficiência}
+
+A energia elétrica foi calculada como $E = \int Q_{ac}/\mathrm{COP}\,dt$ em dois
+cenários. No \textbf{Cenário A}, $\mathrm{COP} = 3{,}2$ é constante para todos,
+de modo que qualquer diferença de consumo vem apenas da forma de controlar; é o
+cenário que responde diretamente à pergunta de pesquisa. No \textbf{Cenário B},
+o compressor de potência variável fica mais eficiente em carga parcial, com
+$\mathrm{COP} = 3{,}2\,(1 + k\,(1-u))$, em que $u$ é a fração da capacidade e
+$k = 0{,}375$ (COP 30\% maior a 20\% de carga). Aparelhos \textit{inverter}
+reais têm esse tipo de comportamento, mas \textbf{o valor de $k$ é uma hipótese
+deste trabalho}, sem medição nem calibração com dados de fabricantes. Por isso,
+o Cenário B foi repetido com $k \in \{0; 0{,}1; 0{,}2; 0{,}3; 0{,}375; 0{,}5\}$
+em uma análise de sensibilidade.
+
+\subsection{Métricas e validação}
+
+Para cada dia e configuração foram medidos: \textbf{energia} (kWh/dia);
+\textbf{MAE} e \textbf{RMSE} da temperatura em relação a 24\,$^\circ$C no
+expediente; \textbf{amplitude} da temperatura no expediente (máxima menos
+mínima); \textbf{percentual do expediente fora da faixa}; e \textbf{número de
+partidas} do compressor, ligado ao desgaste do equipamento. As diferenças foram
+avaliadas com o teste de Wilcoxon pareado ($\alpha = 0{,}05$). A implementação
+usa Python e \textit{scikit-fuzzy} \cite{skfuzzy}.
+
+\section{Resultados}
+
+As Tabelas~\ref{tab:energia} e~\ref{tab:conforto} resumem os resultados. Todas
+as diferenças em relação ao termostato foram significativas ($p < 0{,}001$).
+
+\begin{table}[!htb]
+\centering
+\caption{Energia e partidas do compressor (média $\pm$ desvio padrão em 30
+dias). Cenário A: COP constante; Cenário B: COP hipotético em carga parcial
+($k = 0{,}375$).}
+\label{tab:energia}
+\small
+\begin{tabular}{lccc}
+\toprule
+Configuração & Energia A (kWh/dia) & Energia B (kWh/dia) & Partidas (por dia) \\
+\midrule
+Liga/Desliga     & 3,50 $\pm$ 0,55 & 3,50 $\pm$ 0,55 & 20,6 $\pm$ 2,8 \\
+Fuzzy-3          & 3,56 $\pm$ 0,51 & 2,90 $\pm$ 0,44 & \phantom{0}3,1 $\pm$ 0,3 \\
+Fuzzy-5          & \textbf{3,47 $\pm$ 0,55} & \textbf{2,81 $\pm$ 0,46} & \phantom{0}9,5 $\pm$ 2,2 \\
+PI               & 3,48 $\pm$ 0,55 & 2,83 $\pm$ 0,46 & \phantom{0}9,3 $\pm$ 2,2 \\
+Fuzzy-3 (gauss.) & 3,59 $\pm$ 0,53 & -- & \phantom{0}3,1 $\pm$ 0,4 \\
+Fuzzy-5 (gauss.) & 3,47 $\pm$ 0,55 & -- & \phantom{0}7,3 $\pm$ 1,5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Conforto térmico no expediente (média $\pm$ desvio padrão em 30 dias).
+Iguais nos dois cenários de eficiência.}
+\label{tab:conforto}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Configuração & MAE ($^\circ$C) & RMSE ($^\circ$C) & Amplitude ($^\circ$C) & Fora da faixa (\%) \\
+\midrule
+Liga/Desliga     & 0,28 $\pm$ 0,03 & 0,34 $\pm$ 0,06 & 1,55 $\pm$ 0,42 & 1,17 \\
+Fuzzy-3          & 0,40 $\pm$ 0,05 & 0,49 $\pm$ 0,07 & 2,31 $\pm$ 0,52 & 5,28 \\
+Fuzzy-5          & \textbf{0,07 $\pm$ 0,04} & \textbf{0,14 $\pm$ 0,11} & \textbf{0,92 $\pm$ 0,65} & \textbf{1,04} \\
+PI               & 0,09 $\pm$ 0,04 & 0,16 $\pm$ 0,10 & 0,98 $\pm$ 0,63 & 1,14 \\
+Fuzzy-3 (gauss.) & 0,48 $\pm$ 0,05 & 0,57 $\pm$ 0,07 & 2,50 $\pm$ 0,46 & 6,95 \\
+Fuzzy-5 (gauss.) & 0,08 $\pm$ 0,04 & 0,15 $\pm$ 0,11 & 1,02 $\pm$ 0,66 & 1,08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Energia.} No Cenário A, o Fuzzy-5 consumiu 1,0\% menos que o termostato
+(0,035\,kWh/dia), e o Fuzzy-3, 1,7\% \textit{mais}. No Cenário B, as
+configurações de potência variável economizaram de 17\% a 20\% (Fuzzy-5:
+$-$19,8\%; PI: $-$19,2\%; Fuzzy-3: $-$17,3\%; Figura~\ref{fig:box}).
+
+\textbf{Conforto e partidas.} O Fuzzy-5 reduziu o MAE de 0,28 para
+0,07\,$^\circ$C ($-$75\%) e as partidas de 20,6 para 9,5 por dia ($-$54\%). O
+Fuzzy-3 teve menos partidas (3,1), mas piorou o MAE em 40\%: com só três termos,
+a saída perto do ponto de ajuste é muito suave, e o controlador reage tarde,
+ultrapassa a faixa no início do expediente e oscila lentamente cerca de
+1\,$^\circ$C (Figura~\ref{fig:serie}). As variantes gaussianas pouco mudaram o
+Fuzzy-5 e pioraram o Fuzzy-3.
+
+\textbf{RMSE e amplitude.} Como o RMSE pune mais os desvios grandes, a razão
+RMSE/MAE indica como o erro se distribui. No termostato ela é 1,2: o erro é
+uniforme ao longo do dia, no padrão dente de serra. No Fuzzy-5 e no PI ela é
+cerca de 2: o erro é quase nulo durante o dia e se concentra na partida da manhã,
+com a sala ainda fria da noite. Esse transitório, que varia de um dia para
+outro, domina a amplitude (0,92\,$^\circ$C no Fuzzy-5, contra 1,55\,$^\circ$C
+no termostato), explica seu desvio padrão alto e faz o percentual fora da faixa
+ficar perto de 1\% em quase todas as configurações.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.72\textwidth]{serie_dia1.png}
+\caption{Dia 1 da simulação: temperatura interna (acima) e potência do compressor (abaixo).}
+\label{fig:serie}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.8\textwidth]{boxplots.png}
+\caption{Distribuição da energia diária nos cenários A e B e do MAE da temperatura nos 30 dias.}
+\label{fig:box}
+\end{figure}
+
+\section{Discussão}
+
+\subsection{Comparação entre Fuzzy-5 e controlador PI}
+
+\begin{table}[!htb]
+\centering
+\caption{Fuzzy-5 vs.\ PI nos 30 dias (teste de Wilcoxon pareado). Diferença
+relativa ao PI; valores negativos favorecem o Fuzzy-5.}
+\label{tab:pi}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Métrica & Fuzzy-5 & PI & Diferença & Dias F5 melhor/pior & $p$ \\
+\midrule
+Energia A (kWh/dia)   & 3,47 & 3,48 & $-$0,4\%  & 26 / 4  & $<$0,001 \\
+Energia B (kWh/dia)   & 2,81 & 2,83 & $-$0,8\%  & 30 / 0  & $<$0,001 \\
+MAE ($^\circ$C)       & 0,07 & 0,09 & $-$0,023\,$^\circ$C & 30 / 0 & $<$0,001 \\
+RMSE ($^\circ$C)      & 0,14 & 0,16 & $-$0,023\,$^\circ$C & 30 / 0 & $<$0,001 \\
+Amplitude ($^\circ$C) & 0,92 & 0,98 & $-$0,057\,$^\circ$C & 29 / 1 & $<$0,001 \\
+Fora da faixa (\%)    & 1,04 & 1,14 & $-$0,11 p.p. & 12 / 0 & 0,002 \\
+Partidas (por dia)    & 9,5  & 9,3  & $+$1,4\%  & 7 / 10  & 0,37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:pi} mostra que o Fuzzy-5 foi melhor em todas as métricas de
+conforto e na energia dos dois cenários, de forma consistente (no MAE, nos 30
+dias). As partidas não diferiram ($p = 0{,}37$).
+
+\textbf{A diferença, porém, não é relevante na prática.} No teste pareado,
+diferenças pequenas e regulares já são significativas. Em valores absolutos, a
+economia é de cerca de 0,014\,kWh/dia (menos de 0,5\,kWh/mês), e a melhora no
+MAE (0,023\,$^\circ$C) é menor que o ruído do próprio sensor simulado
+(0,05\,$^\circ$C) e muito menor que o passo de 1\,$^\circ$C dos controles
+remotos comuns. Os dois controladores são, portanto, \textbf{equivalentes na
+prática}; como ambos foram ajustados manualmente, outra sintonia do PI poderia
+inclusive igualar ou superar o Fuzzy-5.
+
+\textbf{Por que usar fuzzy, então?} Neste problema de uma variável, o PI é
+suficiente e mais simples: 2 parâmetros, contra 25 regras e 15 funções de
+pertinência, além de métodos de sintonia consolidados. As vantagens do fuzzy
+são outras: regras \textbf{interpretáveis}, que um técnico consegue ler e
+ajustar; a incorporação de \textbf{conhecimento de especialistas} sem um modelo
+matemático do prédio \cite{dounis2009}; e a extensão simples para
+\textbf{várias entradas}, como umidade, CO$_2$ ou PMV \cite{kolokotsa2001},
+caso em que um PI de uma variável precisaria ser reprojetado. A vantagem do
+fuzzy tende, portanto, a aparecer em problemas multivariáveis, e não neste caso.
+
+\subsection{Interpretação do cenário de eficiência}
+\label{sec:efic}
+
+Este foi o resultado que mais contrariou a hipótese inicial. Com eficiência
+constante, retirar o mesmo calor da sala custa praticamente a mesma energia com
+qualquer controlador. Os 19,8\% do Cenário B \textbf{não são uma economia
+comprovada em aparelhos reais}, e sim consequência da hipótese sobre o COP.
+
+A análise de sensibilidade (Tabela~\ref{tab:sens}) confirma: a economia cresce
+quase linearmente com $k$ e se reduz à do Cenário A para $k = 0$. A diferença
+entre Fuzzy-5 e PI fica abaixo de 0,7 ponto percentual em todos os valores. A
+economia vem, portanto, de \textbf{modular a potência} em um equipamento mais
+eficiente em carga parcial, e não da lógica fuzzy. Confirmar um valor real
+exigiria curvas de carga parcial de fabricantes ou medições em laboratório.
+
+\begin{table}[!htb]
+\centering
+\caption{Sensibilidade da economia em relação ao termostato no Cenário B.}
+\label{tab:sens}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Coeficiente $k$                     & 0     & 0,1   & 0,2   & 0,3   & 0,375 & 0,5 \\
+Ganho do COP a 20\% de carga        & 0\%   & 8\%   & 16\%  & 24\%  & 30\%  & 40\% \\
+\midrule
+Economia do Fuzzy-5                 & 1,0\% & 6,9\% & 12,0\% & 16,7\% & 19,8\% & 24,5\% \\
+Economia do PI                      & 0,6\% & 6,4\% & 11,5\% & 16,1\% & 19,2\% & 23,9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Granularidade da partição e limitações}
+
+Com poucos termos e sem ajuste de escala, o controlador fuzzy fica lento e pode
+ser pior que um simples termostato, o que reforça a observação de
+\cite{merabet2021} de que os resultados dependem do projeto e da linha de base.
+
+\textbf{Limitações:} modelo térmico simplificado (primeira ordem, sem umidade e
+sem inércia do compressor), dias sintéticos, curva de COP do Cenário B
+hipotética e controladores ajustados manualmente. Trabalhos futuros podem usar
+dados reais do INMET, incluir a umidade (índice PMV \cite{kolokotsa2001}) e
+otimizar as funções de pertinência com Algoritmos Genéticos.
+
+\section{Conclusão}
+
+Respondendo à pergunta de pesquisa: \textbf{o controlador fuzzy com 5 termos
+melhorou o conforto térmico} em relação ao termostato (MAE 75\% menor e 54\%
+menos partidas), \textbf{mas reduziu o consumo em apenas 1\%} quando o efeito do
+equipamento é isolado. A economia de 19,8\% do Cenário B \textbf{vale apenas sob
+a hipótese de eficiência em carga parcial adotada}, não foi verificada em
+aparelhos reais e varia quase proporcionalmente com essa hipótese. O Fuzzy-5 foi
+ligeiramente melhor que o PI clássico em quase todas as métricas, mas os dois
+são equivalentes na prática. O número de termos foi decisivo: com 3 termos, o
+fuzzy teve conforto pior que o termostato. Assim, o benefício da lógica fuzzy
+neste problema não foi superar o controle clássico, e sim oferecer o mesmo
+desempenho com regras interpretáveis e extensíveis a mais variáveis.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}

@@ -1,0 +1,50 @@
+\begin{thebibliography}{}
+
+\bibitem[Dounis and Caraiscos 2009]{dounis2009}
+Dounis, A.~I. and Caraiscos, C. (2009).
+\newblock Advanced control systems engineering for energy and comfort
+  management in a building environment -- a review.
+\newblock {\em Renewable and Sustainable Energy Reviews}, 13(6--7):1246--1261.
+
+\bibitem[Kolokotsa et~al. 2001]{kolokotsa2001}
+Kolokotsa, D., Tsiavos, D., Stavrakakis, G.~S., Kalaitzakis, K., and
+  Antonidakis, E. (2001).
+\newblock Advanced fuzzy logic controllers design and evaluation for buildings'
+  occupants thermal-visual comfort and indoor air quality satisfaction.
+\newblock {\em Energy and Buildings}, 33(6):531--543.
+
+\bibitem[Lee 1990]{lee1990}
+Lee, C.~C. (1990).
+\newblock Fuzzy logic in control systems: fuzzy logic controller, {Part I}.
+\newblock {\em IEEE Transactions on Systems, Man, and Cybernetics},
+  20(2):404--418.
+
+\bibitem[Mamdani and Assilian 1975]{mamdani1975}
+Mamdani, E.~H. and Assilian, S. (1975).
+\newblock An experiment in linguistic synthesis with a fuzzy logic controller.
+\newblock {\em International Journal of Man-Machine Studies}, 7(1):1--13.
+
+\bibitem[Merabet et~al. 2021]{merabet2021}
+Merabet, G.~H., Essaaidi, M., et~al. (2021).
+\newblock Intelligent building control systems for thermal comfort and
+  energy-efficiency: A systematic review of artificial intelligence-assisted
+  techniques.
+\newblock {\em Renewable and Sustainable Energy Reviews}, 144:110969.
+
+\bibitem[Schwartz 2008]{schwartz2008}
+Schwartz, M.~A. (2008).
+\newblock The importance of stupidity in scientific research.
+\newblock {\em Journal of Cell Science}, 121:1771.
+
+\bibitem[{Scikit-Fuzzy Development Team} 2024]{skfuzzy}
+{Scikit-Fuzzy Development Team} (2024).
+\newblock scikit-fuzzy: Fuzzy logic toolkit for {SciPy}.
+\newblock \url{https://github.com/scikit-fuzzy/scikit-fuzzy}.
+\newblock Vers{\~a}o 0.5.0.
+
+\bibitem[Zadeh 1965]{zadeh1965}
+Zadeh, L.~A. (1965).
+\newblock Fuzzy sets.
+\newblock {\em Information and Control}, 8(3):338--353.
+
+\end{thebibliography}
